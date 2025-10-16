@@ -1,0 +1,415 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nov–Dec Cross‑Niche Planner — TPT Product Ideas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f8fb; --card:#ffffff; --muted:#667085; --text:#0b1220;
+      --accent:#0ea5e9; --accent-2:#7c3aed; --ring: rgba(14,165,233,.25);
+      --border:#e6e8f0; --shadow: 0 10px 30px rgba(19, 33, 68, .06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:"Plus Jakarta Sans", system-ui, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(800px 400px at 80% -10%, rgba(14,165,233,.08) 0%, transparent 60%),
+        radial-gradient(700px 360px at 10% 0%, rgba(124,58,237,.06) 0%, transparent 60%),
+        var(--bg);
+      color:var(--text); line-height:1.55;
+    }
+    header{position:sticky;top:0;z-index:20; backdrop-filter: blur(10px);
+      background: rgba(255,255,255,.7); border-bottom:1px solid var(--border);}
+    .container{max-width:1200px;margin:0 auto;padding:16px 20px;}
+    .title{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+    .logo{width:38px;height:38px;border-radius:12px;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;font-weight:800;color:#fff;
+      box-shadow:0 10px 24px rgba(14,165,233,.25); font-size:14px; letter-spacing:.2px}
+    h1{font-size:22px;margin:0;font-weight:800; letter-spacing:.2px}
+    .subtitle{color:var(--muted);font-size:13px;margin-top:2px}
+    .toolbar{display:grid;grid-template-columns: 1fr 180px 220px; gap:12px; margin-top:14px;}
+    input[type="search"], select{width:100%;padding:12px 12px;border-radius:12px;border:1px solid var(--border);
+      background: #fff;color:var(--text);outline:none; box-shadow: var(--shadow);}
+    input[type="search"]:focus, select:focus{box-shadow:0 0 0 4px var(--ring), var(--shadow); border-color:#b6c3ff}
+    main{padding:26px 20px; margin-top:80px;}
+    .grid{display:grid;grid-template-columns: repeat(12,1fr); gap:16px; align-items:stretch;}
+    .card{grid-column: span 6; background: var(--card); border:1px solid var(--border);
+      border-radius:16px; padding:16px; box-shadow: var(--shadow); display:flex; flex-direction:column; gap:10px; cursor:pointer}
+    @media (min-width: 1024px){ .card{grid-column: span 4;} }
+    .card:hover{outline:1px solid #d7defa; transform: translateY(-2px); transition:all .12s ease;}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted); align-items:center}
+    .pill{font-weight:700;color:#0a0e1a;background:linear-gradient(135deg,#e6f4ff,#efe7ff);
+      padding:6px 10px;border-radius:999px;font-size:11px;border:1px solid #dbe6ff}
+    .badge{padding:4px 8px;border-radius:999px;border:1px solid var(--border); background:#fafbff;color:#6b7280;font-size:11px}
+    .small{font-size:12px;color:var(--muted)}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+    .tag{font-size:11px;color:#475467;padding:6px 10px;border-radius:999px;border:1px dashed #dfe3eb; cursor:pointer; background:#fff;}
+    .divider{height:1px;background:linear-gradient(90deg,transparent, #eceef5, transparent);margin:6px 0}
+    .footer-note{color:var(--muted);font-size:12px;margin-top:10px}
+    /* Modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(10,13,25,.35);display:none;align-items:flex-end;z-index:9999;}
+    @media (min-width: 800px){ .modal-backdrop{align-items:center;} }
+    .modal{width:100%;max-width:840px;margin:0 auto;background:#ffffff; border:1px solid var(--border);
+      border-radius:16px; box-shadow:0 24px 70px rgba(9,14,28,.18); padding:16px 18px 18px}
+    .modal h2{margin:.25rem 0 .25rem 0;font-size:20px; letter-spacing:.2px}
+    .modal .meta{margin-bottom:8px}
+    .steps{display:grid; gap:12px}
+    .idea{background:#fbfcff; border:1px solid #e8ecf5; border-radius:12px; padding:12px}
+    .idea h4{margin:0 0 6px 0;font-size:14px}
+    .idea ol{margin:.25rem 0 0 1rem; padding:0}
+    .modal-actions{display:flex;justify-content:flex-end;margin-top:12px}
+    .btn{padding:10px 12px;border-radius:10px;border:1px solid #d6d9e4; background:#fff; color:var(--text);cursor:pointer; box-shadow: var(--shadow); font-weight:600}
+    .btn:hover{border-color:#bfd7ff}
+    .empty{grid-column: 1 / -1; text-align:center; padding:30px; background:#fff; border:1px dashed #dfe3eb; border-radius:12px; color:#667085}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="title">
+        <div class="logo">TPT</div>
+        <div>
+          <h1>Nov–Dec Cross‑Niche Planner</h1>
+          <div class="subtitle">Click a card to open 3 detailed product ideas with step‑by‑step build notes.</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search title, tags…" />
+        <select id="month">
+          <option value="all">All Months</option>
+          <option>November</option>
+          <option>December</option>
+        </select>
+        <select id="demand">
+          <option value="all">All Demand Levels</option>
+          <option value="HIGH">High</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="NICHE">Niche</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid" id="grid"></div>
+    <div class="footer-note">Tip: Click any tag on a card to autofill the search box with that filter.</div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="meta"><span id="modalMonth" class="pill"></span><span id="modalMeta" class="badge"></span><span id="modalDate" class="small"></span></div>
+      <h2 id="modalTitle"></h2>
+      <div class="tags" id="modalTags"></div>
+      <div class="divider"></div>
+      <div id="modalSteps" class="steps"></div>
+      <div class="modal-actions">
+        <button class="btn" id="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Niches (subset derived from your sheet)
+    const ITEMS = [
+      {title:"Native American Heritage Day (US)", month:"November", date:"Day after Thanksgiving", category:"Cultural",
+       demand:"MEDIUM", tags:["reading comprehension","maps","nonfiction text features","November"]},
+      {title:"Turkey in Disguise Project", month:"November", date:"Early Nov", category:"Seasonal / Writing",
+       demand:"HIGH", tags:["thanksgiving","writing","sequencing","craft","bulletin board"]},
+      {title:"Thanksgiving Placemat", month:"November", date:"Early–Mid Nov", category:"Holiday / Math + ELA",
+       demand:"MEDIUM", tags:["thanksgiving","color by number","graphing","handwriting","morning work"]},
+      {title:"Election Day (US, even years)", month:"November", date:"First Tues after first Mon", category:"Educational / Civics",
+       demand:"MEDIUM", tags:["graphing","reading comprehension","writing prompts","November"]},
+      {title:"Thanksgiving (US)", month:"November", date:"Fourth Thursday", category:"Holiday / Seasonal",
+       demand:"HIGH", tags:["thanksgiving","thanksgiving math","reading comprehension","color by number","writing"]},
+      {title:"Computer Science Education Week Prep", month:"November", date:"Mid Nov", category:"STEM",
+       demand:"HIGH", tags:["coding","algorithms","unplugged","posters","November"]},
+      {title:"Thanksgiving Escape Room", month:"November", date:"Mid Nov", category:"Holiday / Cross‑curricular",
+       demand:"MEDIUM", tags:["escape room","reading comprehension","math","problem solving","teamwork"]},
+      {title:"Fall Break Packets", month:"November", date:"Mid–Late Nov", category:"Seasonal",
+       demand:"NICHE", tags:["winter break packet","sub plans","morning work"]},
+      {title:"Diwali", month:"November", date:"Varies", category:"Cultural",
+       demand:"MEDIUM", tags:["patterns","geometry","writing","holidays around the world"]},
+      {title:"Veterans Day (US)", month:"November", date:"Nov 11", category:"Cultural",
+       demand:"MEDIUM", tags:["veterans day","thank‑you letters","social studies","November"]},
+      {title:"World Kindness Day", month:"November", date:"Nov 13", category:"SEL",
+       demand:"HIGH", tags:["SEL","writing","morning work","reflection"]},
+      {title:"Geography Awareness Week", month:"November", date:"Nov 17–23", category:"Social Studies",
+       demand:"MEDIUM", tags:["maps","reading comprehension","nonfiction text features"]},
+      {title:"Día de los Muertos", month:"November", date:"Nov 1–2", category:"Cultural",
+       demand:"MEDIUM", tags:["holidays around the world","spanish","reading comprehension","art"]},
+      {title:"Native American Heritage Month", month:"November", date:"All Nov", category:"Cultural",
+       demand:"MEDIUM", tags:["reading comprehension","nonfiction text features","social studies","gratitude"]},
+      {title:"Fibonacci Day (11/23)", month:"November", date:"Nov 23", category:"STEM / Math",
+       demand:"MEDIUM", tags:["patterns","number sequences","spirals","math"]},
+      {title:"STEM/STEAM Day (11/8)", month:"November", date:"Nov 8", category:"STEM",
+       demand:"HIGH", tags:["STEM","fractions","engineering","science"]},
+      {title:"Door & Bulletin Board Kits", month:"December", date:"Anytime Dec", category:"Seasonal / Decor",
+       demand:"HIGH", tags:["christmas door decorations","winter door decorations","bulletin board"]},
+      {title:"Ornament Crafts & Templates", month:"December", date:"Anytime Dec", category:"Seasonal / Art + Math",
+       demand:"MEDIUM", tags:["ornament craft","geometry","name craft","fine motor"]},
+      {title:"Reindeer Activities", month:"December", date:"Anytime Dec", category:"Seasonal / Science + ELA",
+       demand:"MEDIUM", tags:["reindeer","patterns","reading comprehension","writing"]},
+      {title:"Snowman Crafts & Math", month:"December", date:"Anytime Dec", category:"Seasonal / Math + Art",
+       demand:"MEDIUM", tags:["snowman","winter math","measurement","graphing"]},
+      {title:"Advent Activities", month:"December", date:"Varies", category:"Cultural / Seasonal",
+       demand:"MEDIUM", tags:["counting","writing","acts of kindness"]},
+      {title:"Christmas Season (Dec 25)", month:"December", date:"Varies", category:"Holiday / Seasonal",
+       demand:"HIGH", tags:["christmas","christmas math","christmas craft","christmas coloring pages","worksheets"]},
+      {title:"Hanukkah", month:"December", date:"Varies", category:"Cultural",
+       demand:"MEDIUM", tags:["hanukkah","holidays around the world","math","history"]},
+      {title:"Kwanzaa (Dec 26–Jan 1)", month:"December", date:"Varies", category:"Cultural",
+       demand:"MEDIUM", tags:["kwanzaa","holidays around the world","writing","history"]},
+      {title:"Las Posadas", month:"December", date:"Varies", category:"Cultural",
+       demand:"NICHE", tags:["las posadas","spanish","holidays around the world","reading"]},
+      {title:"Winter Holidays Around the World", month:"December", date:"Varies", category:"Cultural / Social Studies",
+       demand:"HIGH", tags:["holidays around the world","christmas around the world","passport","reading comprehension"]},
+      {title:"Grinch Day", month:"December", date:"Dec 1", category:"Seasonal / Literacy",
+       demand:"MEDIUM", tags:["character traits","adjectives","reading comprehension","christmas activities"]},
+      {title:"World AIDS Day", month:"December", date:"Dec 1", category:"Health / Awareness",
+       demand:"NICHE", tags:["informational text","reading comprehension passages and questions","public health"]}
+    ];
+
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    const monthSel = document.getElementById('month');
+    const demandSel = document.getElementById('demand');
+    [search, monthSel, demandSel].forEach(el=>el.addEventListener('input', render));
+
+    function matchesFilters(item){
+      const q = search.value.trim().toLowerCase();
+      const month = monthSel.value;
+      const dem = demandSel.value;
+
+      if(month!=="all" && item.month!==month) return false;
+      if(dem!=="all" && item.demand!==dem) return false;
+      if(q){
+        const hay = (item.title+" "+item.category+" "+item.tags.join(" ")).toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    // Modal elements
+    const backdrop = document.getElementById('backdrop');
+    const closeBtn = document.getElementById('closeBtn');
+    const mTitle = document.getElementById('modalTitle');
+    const mMonth = document.getElementById('modalMonth');
+    const mMeta  = document.getElementById('modalMeta');
+    const mDate  = document.getElementById('modalDate');
+    const mTags  = document.getElementById('modalTags');
+    const mSteps = document.getElementById('modalSteps');
+    closeBtn.onclick = ()=> backdrop.style.display='none';
+    backdrop.addEventListener('click', (e)=>{ if(e.target===backdrop) backdrop.style.display='none'; });
+
+    function tagElement(text){
+      const el = document.createElement('span');
+      el.className = 'tag';
+      el.textContent = text;
+      el.title = 'Click to search: ' + text;
+      el.onclick = (e)=>{
+        e.stopPropagation();
+        search.value = text;
+        render();
+      };
+      return el;
+    }
+
+    function cardElement(item){
+      const card = document.createElement('article');
+      card.className='card';
+      const tagsFrag = document.createElement('div');
+      tagsFrag.className='tags';
+      item.tags.slice(0,4).forEach(t=> tagsFrag.appendChild(tagElement(t)));
+
+      card.innerHTML = `
+        <div class="meta">
+          <span class="pill">${item.month}</span>
+          <span class="badge">${item.category}</span>
+          <span class="small">${item.date || ""}</span>
+        </div>
+        <h3 style="margin:.25rem 0 0 0;font-size:16px">${item.title}</h3>
+        <div class="divider"></div>
+      `;
+      card.appendChild(tagsFrag);
+      card.addEventListener('click', ()=> openModal(item));
+      return card;
+    }
+
+    function openModal(item){
+      mTitle.textContent = item.title;
+      mMonth.textContent = item.month;
+      mMeta.textContent  = item.category + " • " + (item.demand||"");
+      mDate.textContent  = " " + (item.date||"");
+      mTags.innerHTML = "";
+      item.tags.forEach(t=> mTags.appendChild(tagElement(t)));
+
+      mSteps.innerHTML = "";
+      const ideas = buildDetailedIdeas(item);
+      ideas.forEach(idea=>{
+        const wrap = document.createElement('div');
+        wrap.className='idea';
+        wrap.innerHTML = `<h4>${idea.title}</h4>`;
+        const ol = document.createElement('ol');
+        idea.steps.forEach(s=>{
+          const li = document.createElement('li');
+          li.textContent = s; ol.appendChild(li);
+        });
+        wrap.appendChild(ol);
+        mSteps.appendChild(wrap);
+      });
+
+      backdrop.style.display='flex';
+    }
+
+    function buildDetailedIdeas(item){
+      const has = (k)=> item.tags.join(" ").toLowerCase().includes(k);
+      const isMath = has("math") || has("fractions") || has("place value") || has("addition") || has("graphing") || has("measurement");
+      const isReading = has("reading comprehension");
+      const isWriting = has("writing");
+      const isCraft = has("craft") || has("ornament") || has("cut");
+      const isEscape = has("escape room");
+
+      const baseSteps = [
+        "Define learning goal and standards; choose grade band.",
+        "Draft student pages in US Letter; include clear directions and visual cues.",
+        "Create teacher notes and pacing (10–20 minutes, 25–40 minutes, or center).",
+        "Add answer key/rubric; export PDF (color + black/white).",
+        "Write TPT listing: SEO title, cover, thumbnails, preview."
+      ];
+
+      const mathSteps = [
+        "Map skills to CCSS/TEKS (e.g., addition within 20, fractions of shapes, bar graphs).",
+        "Design scaffolded problems (warm‑up → practice → challenge) with space to show work.",
+        "Include color‑by‑code or manipulatives cut‑outs for engagement.",
+        "Add mixed word problems connecting to the niche theme.",
+        "Provide answer key with worked solutions and teacher tips."
+      ];
+
+      const readingSteps = [
+        "Write a 70–120 word passage tied to the niche; grade‑appropriate vocabulary.",
+        "Create 5 comprehension questions (2 detail, 1 inference, 1 vocab, 1 text feature).",
+        "Offer two versions: Multiple‑Choice (A) and Short‑Answer (B).",
+        "Add a themed coloring or labeling task to reinforce content.",
+        "Include standards page and answer key."
+      ];
+
+      const writingSteps = [
+        "Provide brainstorm organizer and sentence frames for emergent writers.",
+        "Draft lined pages with picture box; add checklist for conventions.",
+        "Include prompt variations for differentiation and fast finishers.",
+        "Add rubric (4 levels) and student self‑reflection strip.",
+        "Bundle bulletin board letters/header if display‑friendly."
+      ];
+
+      const craftSteps = [
+        "Design simple cut‑and‑assemble templates with thick black outlines.",
+        "Label parts, add dotted fold lines, and alignment guides.",
+        "Include editable name tag or writing flap for display.",
+        "Provide photo assembly guide and printing tips (cardstock vs. copy paper).",
+        "Add classroom management tips and fast‑finish extensions."
+      ];
+
+      const escapeSteps = [
+        "Outline a 30–45 min flow: intro → 3–4 locks → final reveal/certificate.",
+        "Create clue cards mixing ELA + Math tasks; vary difficulty.",
+        "Prepare lock sheets (codes, ciphers, cut‑and‑match) and teacher key.",
+        "Include team badges, hint cards, and timer suggestions.",
+        "Offer printable & low‑prep versions for small groups."
+      ];
+
+      const pool = [];
+      if(isEscape){
+        pool.push({title:"Complete Classroom Escape Room",
+          steps: escapeSteps.concat(["Package as single PDF; include optional digital timer link."])});
+      } else if(isMath){
+        pool.push({title:"Themed Math Center Pack", steps: mathSteps});
+      } else if(isReading){
+        pool.push({title:"Mini Reading Passage + Questions", steps: readingSteps});
+      } else if(isWriting){
+        pool.push({title:"Guided Writing Prompt Pack", steps: writingSteps});
+      } else if(isCraft){
+        pool.push({title:"Cut‑and‑Assemble Craftivity", steps: craftSteps});
+      } else {
+        pool.push({title:"Core Activity Pack", steps: baseSteps});
+      }
+      const blend = [];
+      if(isMath) blend.push("Add color‑by‑number enrichment sheet using the niche art.");
+      if(isReading) blend.push("Include a vocabulary mini‑poster and word cards.");
+      if(isWriting) blend.push("Add editable parent letter and display header.");
+      if(isCraft) blend.push("Add writing flap so finished craft doubles as bulletin board.");
+      if(!blend.length) blend.push("Include fast‑finish extension and editable pages.");
+      pool.push({title:"Cross‑Niche Extension", steps: [
+        "Identify a second skill to layer (e.g., sight words, adjectives, graphs).",
+        "Create 1 bonus page aligned to that skill.",
+        ...blend,
+        "Update product preview to show both core and extension pages."
+      ]});
+      pool.push({title:"Mini‑Bundle or Preview Strategy", steps:[
+        "Combine this niche item with two related skills into a mini‑bundle.",
+        "Design a 2–3 page preview that shows MC vs. short‑answer or before/after.",
+        "Add clear printing guidance (color vs. BW) and classroom tips.",
+        "Cross‑link related listings (e.g., door kit ↔ writing prompts ↔ math centers).",
+        "Schedule seasonal SEO updates (title refresh + tags)."
+      ]});
+
+      if(/Turkey in Disguise/i.test(item.title)){
+        pool[0].title = "Editable Turkey‑in‑Disguise Writing + Display Kit";
+        pool[0].steps = [
+          "Create 12 disguise templates + editable parent letter (PDF + PowerPoint/Google).",
+          "Add brainstorming sheet and 3 writing prompts (opinion, narrative, how‑to).",
+          "Design rubric and student checklist; include BW + color sample ideas.",
+          "Add bulletin board letters and title banner; include photo assembly guide.",
+          "Export print‑ready PDFs and a teacher tips page."
+        ];
+      }
+      if(/Placemat/i.test(item.title)){
+        pool[0].title = "Thanksgiving Placemat Puzzles";
+        pool[0].steps = [
+          "Layout double‑sided US Letter placemat with quiet activities.",
+          "Include color‑by‑code math, sight‑word hunt, handwriting box, and maze.",
+          "Add picture dictionary strip and mini‑graph of favorite pies.",
+          "Provide BW master and optional color version; add answer key where needed.",
+          "Include center table tent instructions for teachers or families."
+        ];
+      }
+      if(/Diwali/i.test(item.title)){ pool[0].title = "Rangoli Symmetry & Writing Mini‑Unit"; }
+      if(/Reindeer/i.test(item.title)){ pool[0].title = "Reindeer Nonfiction Mini‑Book + Labeling"; }
+      if(/Snowman/i.test(item.title)){ pool[0].title = "Snowman Measurement & Graphing Centers"; }
+      if(/Holidays Around the World/i.test(item.title)){ pool[0].title = "Holidays Around the World Passport Kit"; }
+      if(/Door & Bulletin Board Kits/i.test(item.title)){
+        pool[0].title = "Holiday Door & Bulletin Board Letter Set";
+        pool[0].steps = [
+          "Create A–Z letters, 0–9 numbers, punctuation in themed styles (PNG + PDF).",
+          "Add large headers and editable word strips; include cutting margins and bleed.",
+          "Provide printing size guide (A4/Letter/Tabloid) and color/BW variants.",
+          "Include layout mockups and photo tips for classroom doors and walls.",
+          "Bundle related themes (Santa suit, elf, reindeer) with consistent branding."
+        ];
+      }
+      return pool.slice(0,3);
+    }
+
+    function render(){
+      grid.innerHTML="";
+      ITEMS.filter(matchesFilters).forEach(item=> grid.appendChild(cardElement(item)));
+
+      if(!grid.children.length){
+        const empty = document.createElement('div');
+        empty.className='empty';
+        empty.innerHTML = "<strong>No matches</strong><div>Try a simpler search or clear filters.</div>";
+        grid.appendChild(empty);
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
